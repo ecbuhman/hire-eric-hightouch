@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Should Hightouch hire Eric?</title>
+<meta name="claude:search" content="A short quiz game about one enterprise sales leader's career, made as a personal job pitch. Each of eight questions has three answers, and every answer opens a true story and why it matters for the role. A data sync diagram moves each story from a source to a destination as you play, with small line drawings and soft optional sounds. Dark green with mint accents.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b1410;--panel:#12201a;--panel2:#183027;--ink:#f1f7f3;--grey:#a2b8ac;--line:#28402f;--mint:#5cf0a2;--teal:#2bb3a3;--miss:#ff8a7a}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16.5px/1.55 Inter,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,52px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+header.band{background:radial-gradient(120% 140% at 100% 0%,rgba(92,240,162,.18),transparent 55%),radial-gradient(90% 120% at 0% 120%,rgba(43,179,163,.16),transparent 60%);border-bottom:1px solid var(--line);position:relative;overflow:hidden}
+header.band::after{content:"";position:absolute;right:-14vw;top:-30vw;width:60vw;height:60vw;border-radius:50%;border:1px solid rgba(92,240,162,.22);box-shadow:0 0 0 5vw rgba(92,240,162,.035),0 0 0 10vw rgba(92,240,162,.025);pointer-events:none}
+.by{font-weight:600;color:var(--mint);margin:0 0 8px;position:relative}
+h1,h2,.verdict,.num{font-family:Manrope,Inter,sans-serif}
+h1{font-weight:800;font-size:clamp(34px,6vw,54px);line-height:1.04;margin:0;letter-spacing:-.02em;position:relative}
+.sub{color:var(--grey);margin:12px 0 0;max-width:62ch;position:relative}
+/* FEATURE sync: stories flow from source to destination */
+.sync{position:relative;margin-top:24px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;background:rgba(18,32,26,.75);border:1px solid var(--line);border-radius:14px;padding:14px}
+.node{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:14px;line-height:1.25}
+.node small{display:block;color:var(--grey);font-size:13px}
+.node b{font-weight:700}
+.node.dest.on{border-color:var(--mint);box-shadow:0 0 18px rgba(92,240,162,.35)}
+.track{position:relative;height:28px;display:flex;align-items:center;justify-content:space-between;padding:0 4px}
+.track::before{content:"";position:absolute;left:0;right:0;top:50%;height:2px;background:var(--line)}
+.track .lit{position:absolute;left:0;top:50%;height:2px;margin-top:-1px;background:linear-gradient(90deg,var(--teal),var(--mint));transition:width .5s ease-out}
+.track i{position:relative;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--line);display:block}
+.track i.on{background:var(--mint);border-color:var(--mint);box-shadow:0 0 10px rgba(92,240,162,.6)}
+.track i.new{animation:pop .5s ease-out}
+@keyframes pop{0%{transform:scale(.4)}60%{transform:scale(1.5)}100%{transform:scale(1)}}
+.stat{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;align-items:center;font-size:14px;color:var(--grey)}
+.chip{display:inline-flex;align-items:center;gap:8px;font-weight:700;color:var(--ink)}
+.chip::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--teal)}
+.chip.done::before{background:var(--mint);box-shadow:0 0 8px var(--mint)}
+/* FEATURE sound */
+.mute{font:inherit;font-size:14px;font-weight:700;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:999px;min-height:44px;padding:6px 14px;cursor:pointer;display:inline-flex;gap:8px;align-items:center}
+.mute svg{width:18px;height:18px}
+main.band{padding-top:30px}
+.board{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:clamp(18px,4vw,52px)}
+.num{font-weight:800;font-size:clamp(80px,14vw,150px);line-height:.85;letter-spacing:-.04em;color:var(--mint)}
+.num small{display:block;font:600 15px/1.3 Inter,sans-serif;letter-spacing:0;color:var(--grey);margin-top:12px}
+/* FEATURE icons */
+.ico{display:block;width:clamp(56px,7vw,72px);height:auto;margin-top:18px;color:var(--ink)}
+.ico .r{stroke:var(--mint)}
+.tag{font-weight:700;color:var(--mint);margin:0 0 6px}
+h2{font-weight:800;font-size:clamp(23px,3.2vw,34px);line-height:1.14;margin:0 0 20px;max-width:32ch}
+.opts{display:grid;gap:10px;max-width:760px}
+.opts button{font:inherit;color:var(--ink);text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;min-height:56px;cursor:pointer;display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:start}
+.opts button b{font-family:Manrope,sans-serif;font-weight:800;color:var(--grey)}
+.opts button:hover:not(:disabled){border-color:var(--mint)}
+button:focus-visible{outline:3px solid var(--mint);outline-offset:2px}
+.opts button:disabled{cursor:default;opacity:.45}
+.opts button.right{opacity:1;background:rgba(92,240,162,.12);border-color:var(--mint)}
+.opts button.right b{color:var(--mint)}
+.opts button.wrong{opacity:1;border-color:var(--miss)}
+.opts button.wrong b{color:var(--miss)}
+.reveal{max-width:760px;margin-top:18px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.reveal h3{font-family:Manrope,sans-serif;font-weight:800;font-size:20px;margin:0 0 6px}
+.reveal p{margin:0 0 12px}
+.reveal .tag.miss{color:var(--miss)}
+.why{background:var(--panel2);border-radius:10px;padding:12px 14px}
+.why strong{display:block;font-weight:700;color:var(--mint);margin-bottom:2px}
+.fine{color:var(--grey);font-size:14px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.btn{font:inherit;font-weight:700;border:1px solid var(--mint);background:var(--mint);color:#06130c;border-radius:999px;padding:12px 22px;min-height:48px;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn:hover{filter:brightness(1.08)}
+.intro p{max-width:62ch;margin:0 0 12px}
+.verdict{font-weight:800;font-size:clamp(26px,4vw,40px);line-height:1.1;margin:6px 0 16px;max-width:24ch}
+.map{border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.map div{display:grid;grid-template-columns:minmax(0,11em) 24px minmax(0,1fr);gap:8px;padding:11px 14px;border-top:1px solid var(--line);align-items:baseline}
+.map div:first-child{border-top:0;background:var(--panel2);font-size:13px;color:var(--grey);font-weight:600}
+.map span{color:var(--grey)}.map em{font-style:normal;color:var(--mint)}
+@media(max-width:700px){.board{grid-template-columns:minmax(0,1fr)}.num{font-size:76px}.num small{display:inline;margin-left:10px}.ico{display:inline-block;width:46px;margin:0 0 0 14px;vertical-align:middle}
+.sync{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.track{grid-column:1/-1;grid-row:2}.node.dest{grid-row:1;grid-column:2;text-align:right}
+.map div{grid-template-columns:minmax(0,1fr)}.map div em{display:none}.map div:first-child{display:none}}
+@media(prefers-reduced-motion:no-preference){.reveal{animation:in .25s ease-out}@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}}
+@media(prefers-reduced-motion:reduce){.track .lit{transition:none}.track i.new{animation:none}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+<p class="by">A personal pitch from Eric Buhman</p>
+<h1>Should Hightouch hire Eric?</h1>
+<p class="sub">Pick an answer in each round, and a true story from my career syncs to where it counts: leading Enterprise Sales East.</p>
+<div class="sync" id="sync">
+<div class="node"><small>Source</small><b>Eric's career</b></div>
+<div class="track" id="track" aria-hidden="true"></div>
+<div class="node dest" id="dest"><small>Destination</small><b>Enterprise East</b></div>
+<div class="stat"><span class="chip" id="chip" aria-live="polite">Ready to sync</span><button class="mute" id="mute" aria-pressed="false"></button></div>
+</div>
+<p class="fine" style="position:relative;margin:10px 0 0">Made by Eric, not by Hightouch.</p>
+</div></header>
+<main class="band"><div class="wrap" id="app"></div></main>
+<script>
+{
+const Q=[
+{ic:"rocket",tag:"Day one",q:"How did Eric start at LunaMetrics?",o:["As seller number twelve on a team that already had a playbook","As its first enterprise sales hire, just as its Google reseller program launched","As a consultant brought in to wind down a product line"],a:1,
+t:"The first seller, with a blank page",s:"There was little structure and no playbook. He built one: funnel stages, lead nurturing, pipeline management and a forecasting cadence, and he stayed on as LunaMetrics grew from a few dozen people into part of Bounteous, about 5,000 people today.",
+w:"He has led sellers through the whole climb from startup to enterprise. A fast-growing team needs a leader who can build the motion, not only run one that already exists.",fit:"Builds a sales playbook as the company grows"},
+{ic:"stack",tag:"The stack",q:"Which Google products did Eric's partnership grow to cover?",o:["Google Workspace seats and nothing else","Analytics 360 only","Analytics 360, then Display & Video 360, Campaign Manager 360 and Search Ads 360"],a:2,
+t:"A front-row seat as the Google Marketing Platform came together",s:"Measurement, media activation, audience management and testing joined into one stack, and he sold every stage of it. That business grew into a $10M+ portfolio of 150+ enterprise accounts.",
+w:"Hightouch connects the warehouse to the ad and marketing tools that teams already run. He has sold those tools for years and knows how marketing and data buyers decide.",fit:"Sells to marketing and data buyers"},
+{ic:"funnel",tag:"Pipeline",q:"Where did most of the team's new license logos come from?",o:["Almost all of them were handed over by Google's lead rotation","The business's own demand engine: sellers reaching out, plus inbound from marketing's content, blogs and promotion","Purchased lead lists"],a:1,
+t:"Pipeline built in-house",s:"Most new license logos each year came from the business's own demand engine, sales and marketing together. The rest came from Google's lead rotation and referrals.",
+w:"An East team that builds pipeline hand in hand with marketing doesn't wait on partners to hit its number.",fit:"Builds pipeline with marketing"},
+{ic:"loop",tag:"Keeping customers",q:"What does annual account retention look like in Eric's book?",o:["About 60%","About 95%, with accounts growing 5 to 10% a year","About 75%, with flat spend"],a:1,
+t:"Land, then grow",s:"About 95% of accounts renew each year, and they grow 5 to 10% a year as the work expands into data, analytics, AI and digital transformation.",
+w:"Enterprise accounts are won over years. He sells in a way that keeps the next deal open.",fit:"Keeps and expands enterprise accounts"},
+{ic:"target",tag:"The big swing",q:"A Fortune 100 industrial manufacturer, committed to an established martech stack, expected a familiar conversation. What did Eric do?",o:["Renewed what they already had and moved on","Advised them to wait a year and see where AI goes","Steered them toward a custom agentic control plane for deploying agents across their marketing environment"],a:2,
+t:"Change the question, then prove the answer",s:"As the direct seller, he reframed the deal. They are now shortlisted in the company's RFP and building a proof of technology. Nothing is signed yet.",
+w:"Hightouch is moving beyond the composable CDP into agentic marketing, where AI agents take on the coordination work. He is already having that conversation with enterprise buyers.",fit:"Leads the agentic marketing conversation"},
+{ic:"ball",tag:"Player-coach",q:"Which of these has Eric not done as a sales leader?",o:["Hired about 10 sellers over the years","Designed the team's quota and commission plan","Stopped carrying a number once he started managing"],a:2,
+t:"Still in the deals",s:"He manages senior sellers across North America, runs pipeline reviews and forecasts, and coaches deal strategy, while still closing enterprise deals himself. He set each seller's quota by experience and level.",
+w:"A frontline leader of Enterprise AEs earns trust by knowing the deals as well as the reps do.",fit:"Hires, coaches and forecasts as a player-coach"},
+{ic:"rings",tag:"Co-sell",q:"In 2022 Google co-funded a GA4 migration program for partners. What happened?",o:["Bounteous was one of a small group of partners chosen, and the team generated about $1M across about 50 accounts","Bounteous sat it out","It ran without any Google involvement"],a:0,
+t:"Selling with a platform partner",s:"He runs joint go-to-market with Google's partner and sector teams, from shared account planning to pipeline reviews, and supports partnerships with Zeta Global, Bloomreach, Amplitude, Pendo and others.",
+w:"Hightouch runs on the warehouse, next to partners like Snowflake and Databricks. Co-selling with a platform partner is a habit he already has.",fit:"Co-sells with platform partners"},
+{ic:"cap",tag:"Before sales leadership",q:"How did Eric's career start?",o:["Straight out of law school","Carnegie Mellon (Information Systems and Human-Computer Interaction), then Accenture, then sales engineering at Spongecell","As a professional soccer player"],a:1,
+t:"Technical roots",s:"After Accenture and Spongecell he sold at Digital River's DirectTrack, then joined LunaMetrics. That's more than 20 years across consulting, ad tech and marketing technology. Along the way he played soccer at Carnegie Mellon, where he learned to love leading a team. The pro soccer dream never quite came true, but the teamwork stuck.",
+w:"He understands how the product is built and implemented, so his teams sell what the platform can really do.",fit:"Understands the technical buyer"}
+];
+const app=document.getElementById("app");
+let st={i:-1,p:[]},last=-1;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+/* Extras: set any to false to remove it */
+const FX={sync:true,icons:true,sound:true};
+const IC={
+rocket:'<path d="M32 6c9 7 13 17 11 30H21C19 23 23 13 32 6z"/><circle class="r" cx="32" cy="22" r="4"/><path d="M21 30l-7 10h8M43 30l7 10h-8M27 36l-2 12h14l-2-12"/><path class="r" d="M29 52l3 7 3-7"/>',
+stack:'<path d="M32 10l22 10-22 10-22-10z"/><path d="M10 32l22 10 22-10"/><path class="r" d="M10 44l22 10 22-10"/>',
+funnel:'<path d="M8 12h48L38 34v16l-12 6V34z"/><path class="r" d="M18 20h28"/>',
+loop:'<path d="M50 26a19 19 0 0 0-34-6"/><path d="M14 38a19 19 0 0 0 34 6"/><path class="r" d="M16 10v10h10M48 54V44H38"/>',
+target:'<circle cx="32" cy="32" r="22"/><circle cx="32" cy="32" r="13"/><circle class="r" cx="32" cy="32" r="4"/><path class="r" d="M32 32L52 12M46 12h6v6"/>',
+ball:'<circle cx="32" cy="32" r="24"/><path class="r" d="M32 22l9 6-3 11H26l-3-11z"/><path d="M32 22V8M41 28l13-4M38 39l8 11M26 39l-8 11M23 28l-13-4"/>',
+rings:'<circle cx="24" cy="32" r="15"/><circle class="r" cx="40" cy="32" r="15"/>',
+cap:'<path d="M4 26l28-12 28 12-28 12z"/><path d="M16 31v12c8 6 24 6 32 0V31"/><path class="r" d="M58 27v14"/>',
+badge:'<circle cx="32" cy="28" r="18"/><path class="r" d="M24 28l6 6 11-12"/><path d="M22 42l-6 16 9-4 5 7 2-14M42 42l6 16-9-4-5 7-2-14"/>'};
+const icon=k=>FX.icons&&IC[k]?`<svg class="ico" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[k]}</svg>`:"";
+/* FEATURE sync */
+function drawSync(){
+ if(!FX.sync){document.getElementById("track").hidden=true;return}
+ const n=st.i>=Q.length&&st.p.length<Q.length?Q.length:st.p.filter(x=>x!=null).length;
+ document.getElementById("track").innerHTML=`<span class="lit" style="width:${n?((n-1)/(Q.length-1)*100):0}%"></span>`+Q.map((q,k)=>`<i class="${k<n?"on":""}${k===n-1&&n-1!==last?" new":""}"></i>`).join("");
+ last=n-1;
+ const c=document.getElementById("chip"),done=n===Q.length;
+ c.textContent=done?"Sync complete: 8 of 8 stories delivered":n?`Syncing: ${n} of ${Q.length} stories`:"Ready to sync";
+ c.classList.toggle("done",done);document.getElementById("dest").classList.toggle("on",done);
+}
+/* FEATURE sound: Web Audio, quiet, with a mute button */
+let muted=false,ac=null;try{muted=localStorage.getItem("eric-game-muted")==="1"}catch(e){}
+const mb=document.getElementById("mute");
+const SPK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/>';
+function drawMute(){if(!FX.sound){mb.hidden=true;return}mb.innerHTML=SPK+(muted?'<path d="M17 9l5 6M22 9l-5 6"/></svg>Sound off':'<path d="M17 9a4 4 0 0 1 0 6M19.5 6.5a8 8 0 0 1 0 11"/></svg>Sound on');mb.setAttribute("aria-pressed",String(muted))}
+mb.onclick=()=>{muted=!muted;try{localStorage.setItem("eric-game-muted",muted?"1":"0")}catch(e){}drawMute();if(!muted)tone([[660,0,.06]])};
+function tone(notes){if(!FX.sound||muted)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==="suspended")ac.resume();const t0=ac.currentTime;for(const [f,at,len] of notes){const o=ac.createOscillator(),g=ac.createGain();o.type="sine";o.frequency.value=f;g.gain.setValueAtTime(0,t0+at);g.gain.linearRampToValueAtTime(.06,t0+at+.01);g.gain.exponentialRampToValueAtTime(.0001,t0+at+len);o.connect(g).connect(ac.destination);o.start(t0+at);o.stop(t0+at+len+.02)}}catch(e){}}
+const SND={click:[[700,0,.05]],right:[[660,0,.09],[990,.08,.14]],miss:[[330,0,.16]],chime:[[523,0,.25],[659,.12,.25],[784,.24,.3],[1047,.38,.5]]};
+function intro(){
+ app.innerHTML=`<div class="board intro"><div class="num">8<small>stories</small>${icon("rocket")}</div><div>
+ <p class="tag">How to play</p><h2>Pick the answer you think is true. Then read the story behind it.</h2>
+ <p>Each round covers one part of the job: building a team, building pipeline, keeping customers, and selling where marketing is going next.</p>
+ <div class="row"><button class="btn" id="go">Start the sync</button><button class="btn ghost" id="skip">Skip to the short version</button></div></div></div>`;
+ document.getElementById("go").onclick=()=>{tone(SND.click);st={i:0,p:[]};render(true)};
+ document.getElementById("skip").onclick=()=>{st={i:Q.length,p:[]};tone(SND.chime);render(true)};
+}
+function round(){
+ const k=st.i,q=Q[k],p=st.p[k],done=p!=null;
+ app.innerHTML=`<div class="board"><div class="num">${k+1}<small>of ${Q.length}</small>${icon(q.ic)}</div><div>
+ <p class="tag">${esc(q.tag)}</p><h2 id="qh">${esc(q.q)}</h2>
+ <div class="opts" role="group" aria-labelledby="qh">${q.o.map((o,j)=>`<button data-j="${j}" ${done?"disabled":""} class="${done&&j===q.a?"right":done&&j===p?"wrong":""}"><b>${"ABC"[j]}</b><span>${esc(o)}</span></button>`).join("")}</div>
+ ${done?`<div class="reveal" aria-live="polite"><p class="tag ${p===q.a?"":"miss"}">${p===q.a?"Correct. Story synced.":"Not quite. Here's the true story."}</p><h3>${esc(q.t)}</h3><p>${esc(q.s)}</p><div class="why"><strong>Why it matters for Enterprise East</strong>${esc(q.w)}</div>
+ <div class="row"><button class="btn" id="next">${k===Q.length-1?"See the verdict":"Next question"}</button></div></div>`:""}
+ </div></div>`;
+ app.querySelectorAll(".opts button").forEach(b=>b.onclick=()=>{st.p[k]=+b.dataset.j;tone(st.p[k]===q.a?SND.right:SND.miss);render();document.getElementById("next")?.focus()});
+ const n=document.getElementById("next");if(n)n.onclick=()=>{st.i++;tone(st.i===Q.length?SND.chime:SND.click);render(true)};
+}
+function end(){
+ const played=st.p.length===Q.length,sc=Q.filter((q,k)=>st.p[k]===q.a).length;
+ app.innerHTML=`<div class="board"><div class="num">${played?sc:"8"}<small>${played?"of 8 right":"stories"}</small>${icon("badge")}</div><div>
+ <p class="tag">${played?(sc>=6?"You know him well already.":sc>=3?"Good instincts.":"Now you know the real stories."):"The short version"}</p>
+ <p class="verdict">All eight stories synced. The verdict: worth a conversation.</p>
+ <div class="map"><div><span>Source story</span><em></em><span>Lands in Enterprise East as</span></div>${Q.map(q=>`<div><span>${esc(q.tag)}</span><em>&rarr;</em><b>${esc(q.fit)}</b></div>`).join("")}</div>
+ <div class="row">${played?"":`<button class="btn" id="play">Play the game</button>`}<button class="btn ${played?"":"ghost"}" id="again">${played?"Play again":"Back to start"}</button></div>
+ </div></div>`;
+ const pl=document.getElementById("play");if(pl)pl.onclick=()=>{tone(SND.click);st={i:0,p:[]};render(true)};
+ document.getElementById("again").onclick=()=>{tone(SND.click);st={i:played?0:-1,p:[]};render(true)};
+}
+function render(top){drawSync();st.i<0?intro():st.i<Q.length?round():end();if(top&&window.scrollTo)try{window.scrollTo({top:0})}catch(e){}}
+drawMute();
+window.claude?.hot?.snapshot?.(()=>st);
+const start=d=>{if(d&&Number.isInteger(d.i)&&Array.isArray(d.p))st={i:d.i,p:d.p};render()};
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
